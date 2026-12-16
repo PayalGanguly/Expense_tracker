@@ -9,7 +9,7 @@
     transactions: [],
     budgets: [],
     goals: [],
-    settings: { name: "", currency: "INR", theme: "light" }
+    settings: { name: "", email: "", profileComplete: false, currency: "INR", theme: "light" }
   };
 
   function read() {
