@@ -2,20 +2,18 @@
   "use strict";
   const store = window.SpendWiseStore;
   const ui = window.SpendWise;
-  const data = store.read();
-  document.getElementById("display-name").value = data.settings.name || "";
-  document.getElementById("currency-select").value = data.settings.currency || "INR";
-  document.getElementById("theme-select").value = data.settings.theme || "light";
+  populateSettings();
 
   document.getElementById("profile-form").addEventListener("submit", function (event) {
     event.preventDefault();
     const name = document.getElementById("display-name").value.trim();
-    if (!name) {
+    const email = document.getElementById("display-email").value.trim().toLowerCase();
+    if (!name || !email) {
       document.getElementById("display-name").focus();
-      ui.toast("Please enter a display name.", "error");
+      ui.toast("Enter a name and a valid email address.", "error");
       return;
     }
-    try { store.saveSettings({ name: name }); ui.toast("Profile updated."); }
+    try { store.saveSettings({ name: name, email: email, profileComplete: true }); ui.toast("Profile updated."); }
     catch (error) { ui.toast(error.message || "Could not save your profile.", "error"); }
   });
   document.getElementById("preferences-form").addEventListener("submit", function (event) {
@@ -40,6 +38,16 @@
       ui.toast("All application data has been reset.");
     } catch (error) { ui.toast(error.message || "Could not reset application data.", "error"); }
   });
+  window.addEventListener("spendwise:datachange", populateSettings);
+  window.addEventListener("spendwise:externalchange", populateSettings);
+
+  function populateSettings() {
+    const current = store.read();
+    document.getElementById("display-name").value = current.settings.name || "";
+    document.getElementById("display-email").value = current.settings.email || "";
+    document.getElementById("currency-select").value = current.settings.currency || "INR";
+    document.getElementById("theme-select").value = current.settings.theme || "light";
+  }
 
   function exportCsv() {
     const transactions = store.read().transactions;

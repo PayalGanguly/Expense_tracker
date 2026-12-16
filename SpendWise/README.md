@@ -13,7 +13,7 @@ No build step or package installation is required. Open [`index.html`](./index.h
 - **Budgets:** create monthly category budgets, track spending, and identify warning or exceeded limits. Duplicate category/month budgets are prevented.
 - **Analytics:** review income, expenses, savings, spending categories, monthly trends, and date-range reports based on saved transactions.
 - **Savings goals:** create and edit goals, update saved amounts, and track active and completed goals.
-- **Settings:** set a display name, choose INR/USD/EUR/GBP, switch themes, export transaction CSV or application JSON, and reset stored data.
+- **Local profile and settings:** create a profile with a name and email, choose INR/USD/EUR/GBP, switch themes, export transaction CSV or application JSON, and reset stored data.
 
 ## Project structure
 
@@ -44,7 +44,9 @@ Each HTML file contains its page layout and loads the shared stylesheet and comm
 
 ## Data and privacy
 
-Transactions, budgets, goals, and settings are stored in this browser under the `spendwise_v1` LocalStorage key. Data remains after refreshing the page, but it is not uploaded or synchronized. Each browser profile and device has its own data. Clearing browser storage or using **Reset all data** permanently removes it.
+Transactions, budgets, goals, and settings (including the local profile name and email) are stored in this browser under the `spendwise_v1` LocalStorage key. Data remains after refreshing the page, but it is not uploaded or synchronized. Each browser profile and device has its own data. Clearing browser storage or using **Reset all data** permanently removes it.
+
+The name-and-email profile is for personalization only. There is no password, email verification, or secure sign-in. Anyone with access to the same browser profile can access its SpendWise data. Do not use this as a secure multi-user account system or on a shared device.
 
 SpendWise starts with empty records; it does not add demo transactions automatically. Use **Export application data as JSON** to save a backup.
 
