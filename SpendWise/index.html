@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SpendWise personal finance dashboard">
+  <title>Dashboard | SpendWise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body data-page="dashboard">
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="index.html"><span class="brand-mark">S</span><span>Spend<span class="brand-light">Wise</span></span></a>
+      <div class="sidebar-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a href="index.html" data-nav="dashboard"><span class="nav-icon">⌂</span>Dashboard</a>
+        <a href="transactions.html" data-nav="transactions"><span class="nav-icon">↔</span>Transactions</a>
+        <a href="add-transaction.html" data-nav="add"><span class="nav-icon">＋</span>Add transaction</a>
+        <a href="budgets.html" data-nav="budgets"><span class="nav-icon">◷</span>Budgets</a>
+        <a href="analytics.html" data-nav="analytics"><span class="nav-icon">▥</span>Analytics</a>
+        <a href="goals.html" data-nav="goals"><span class="nav-icon">◎</span>Savings goals</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <a href="settings.html" data-nav="settings"><span class="nav-icon">⚙</span>Settings</a>
+        <div class="sidebar-note"><span class="note-icon">✦</span><strong>Small steps add up.</strong><p>Build a clearer picture of your finances, one day at a time.</p></div>
+        <div class="profile"><div class="avatar" id="profile-avatar">Y</div><div><strong id="profile-name">Your account</strong><small>Personal space</small></div></div>
+      </div>
+    </aside>
+    <div class="mobile-scrim" id="mobile-scrim"></div>
+    <main class="main-area">
+      <header class="topbar"><button class="menu-toggle" id="menu-toggle" aria-label="Open navigation">☰</button><div class="breadcrumb">Workspace <span>/</span> <strong>Dashboard</strong></div><div class="topbar-actions"><span class="today-label" id="today-label"></span><a class="button button-primary button-small" href="add-transaction.html">＋ Add transaction</a></div></header>
+      <section class="page-content">
+        <div class="page-heading"><div><p class="eyebrow">YOUR MONEY, IN FOCUS</p><h1>Good to see you, <span id="greeting-name">there</span></h1><p class="muted">Here’s your financial snapshot for <span id="current-month"></span>.</p></div><a class="button button-secondary" href="analytics.html">View reports <span>↗</span></a></div>
+        <div class="summary-grid">
+          <article class="summary-card"><div class="summary-top"><span>Total income</span><span class="summary-icon income-icon">↙</span></div><strong id="total-income">—</strong><small>This month</small></article>
+          <article class="summary-card"><div class="summary-top"><span>Total expenses</span><span class="summary-icon expense-icon">↗</span></div><strong id="total-expenses">—</strong><small>This month</small></article>
+          <article class="summary-card balance-card"><div class="summary-top"><span>Available balance</span><span class="summary-icon balance-icon">◈</span></div><strong id="available-balance">—</strong><small>All-time income minus expenses</small></article>
+          <article class="summary-card"><div class="summary-top"><span>Total savings</span><span class="summary-icon savings-icon">✦</span></div><strong id="total-savings">—</strong><small>Across your active goals</small></article>
+        </div>
+        <div class="dashboard-grid">
+          <section class="panel overview-panel"><div class="panel-heading"><div><h2>Income & expenses</h2><p class="muted">Monthly cash flow</p></div><span class="period-pill">Last 6 months</span></div><div class="chart-wrap chart-tall"><canvas id="income-expense-chart" aria-label="Monthly income and expense comparison"></canvas><div class="chart-empty hidden" id="income-expense-empty">Add transactions to see your cash flow.</div></div></section>
+          <section class="panel category-panel"><div class="panel-heading"><div><h2>Spending breakdown</h2><p class="muted">This month by category</p></div><a class="text-link" href="analytics.html">Details ↗</a></div><div class="donut-wrap"><canvas id="category-chart" aria-label="Expense distribution by category"></canvas><div class="chart-empty hidden" id="category-empty">No expenses this month yet.</div></div><div id="category-legend" class="category-legend"></div></section>
+          <section class="panel trend-panel"><div class="panel-heading"><div><h2>Spending trend</h2><p class="muted">Your expenses over time</p></div></div><div class="chart-wrap"><canvas id="spending-trend-chart" aria-label="Monthly spending trend"></canvas><div class="chart-empty hidden" id="trend-empty">Add expenses to see your trend.</div></div></section>
+          <section class="panel budget-panel"><div class="panel-heading"><div><h2>Budget overview</h2><p class="muted">Monthly category budgets</p></div><a class="text-link" href="budgets.html">Manage ↗</a></div><div id="dashboard-budgets" class="budget-list"></div></section>
+          <section class="panel recent-panel"><div class="panel-heading"><div><h2>Recent transactions</h2><p class="muted">Your latest activity</p></div><a class="text-link" href="transactions.html">View all ↗</a></div><div id="recent-transactions" class="recent-list"></div></section>
+        </div>
+        <section class="quick-actions"><div><h2>Make a move</h2><p class="muted">Quickly keep your finances up to date.</p></div><div class="quick-action-links"><a class="quick-action income-action" href="add-transaction.html?type=income"><span>↙</span><div><strong>Add income</strong><small>Record money in</small></div><b>→</b></a><a class="quick-action expense-action" href="add-transaction.html?type=expense"><span>↗</span><div><strong>Add expense</strong><small>Track money out</small></div><b>→</b></a><a class="quick-action report-action" href="analytics.html"><span>▥</span><div><strong>View reports</strong><small>Explore your habits</small></div><b>→</b></a></div></section>
+      </section>
+    </main>
+  </div>
+  <div class="toast-region" id="toast-region" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="js/storage.js"></script><script src="js/app.js"></script><script src="js/dashboard.js"></script>
+</body>
+</html>
